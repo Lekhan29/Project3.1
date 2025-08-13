@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QuickTasks — To-Do + Mood Tracker</title>
+  <meta name="description" content="A simple to-do + mood tracker built with Vanilla JS and LocalStorage." />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app">Skip to app</a>
+
+  <header>
+    <h1>QuickTasks</h1>
+    <p role="doc-subtitle">To-Do + Mood Tracker (Vanilla JS)</p>
+  </header>
+
+  <main id="app" aria-live="polite">
+    <section class="grid">
+      <!-- To-Do Panel -->
+      <section class="card" aria-labelledby="todos-title">
+        <header class="section-head">https://github.com/Lekhan29/Project3.1
+          <h2 id="todos-title">Tasks</h2>
+          <p class="muted">Add, check off, and filter your tasks.</p>
+        </header>
+
+        <form id="todo-form" class="row" autocomplete="off" aria-label="Add a new task">
+          <label class="visually-hidden" for="todo-input">Task</label>
+          <input id="todo-input" name="title" type="text" placeholder="Add a task…" required />
+          <select id="todo-priority" name="priority" aria-label="Priority">
+            <option value="normal" selected>Priority: Normal</option>
+            <option value="high">Priority: High</option>
+            <option value="low">Priority: Low</option>
+          </select>
+          <button type="submit" class="btn">Add</button>
+        </form>
+
+        <div class="row wrap gap">
+          <button class="chip is-active" data-filter="all" aria-pressed="true">All</button>
+          <button class="chip" data-filter="active" aria-pressed="false">Active</button>
+          <button class="chip" data-filter="done" aria-pressed="false">Done</button>
+          <button class="chip" data-action="clear-completed">Clear Completed</button>
+        </div>
+
+        <ul id="todo-list" class="list" aria-label="Task list">
+          <!-- items render here -->
+        </ul>
+
+        <footer class="list-foot">
+          <span id="todo-count" class="muted" aria-live="polite">0 items</span>
+        </footer>
+      </section>
+
+      <!-- Mood Panel -->
+      <section class="card" aria-labelledby="mood-title">
+        <header class="section-head">
+          <h2 id="mood-title">Mood</h2>
+          <p class="muted">Log how you feel today.</p>
+        </header>
+
+        <form id="mood-form" class="col" aria-label="Log mood">
+          <fieldset>
+            <legend class="visually-hidden">Pick your mood</legend>
+            <div class="row wrap gap">
+              <label class="mood">
+                <input type="radio" name="mood" value="😀" required />
+                <span role="img" aria-label="Very happy">😀</span>
+              </label>
+              <label class="mood">
+                <input type="radio" name="mood" value="🙂" />
+                <span role="img" aria-label="Happy">🙂</span>
+              </label>
+              <label class="mood">
+                <input type="radio" name="mood" value="😐" />
+                <span role="img" aria-label="Neutral">😐</span>
+              </label>
+              <label class="mood">
+                <input type="radio" name="mood" value="🙁" />
+                <span role="img" aria-label="Sad">🙁</span>
+              </label>
+              <label class="mood">
+                <input type="radio" name="mood" value="😡" />
+                <span role="img" aria-label="Angry">😡</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label for="mood-note" class="visually-hidden">Notes (optional)</label>
+          <textarea id="mood-note" name="note" rows="3" placeholder="Add a short note (optional)…"></textarea>
+
+          <button type="submit" class="btn">Save Mood</button>
+        </form>
+
+        <h3 class="subhead">Recent moods</h3>
+        <ul id="mood-list" class="list tight" aria-label="Recent mood entries">
+          <!-- mood entries render here -->
+        </ul>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <small>&copy; <span id="year"></span> QuickTasks</small>
+  </footer>
+
+  <script defer src="./script.js"></script>
+</body>
+</html>

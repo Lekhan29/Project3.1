@@ -1,0 +1,16 @@
+# Node / tooling (even if we don't use it, safe to ignore)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-lock.yaml
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build or temp
+dist/
+.tmp/
